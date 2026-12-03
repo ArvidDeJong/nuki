@@ -35,4 +35,4 @@ The suite never calls the NUKI API. Fake it with `Http::fake()`; `Darvis\Nuki\Su
 
 ## Code of conduct
 
-This project follows the [Contributor Covenant](CODE_OF_CONDUCT.md).
+This project follows the [Contributor Covenant](https://github.com/ArvidDeJong/.github/blob/main/CODE_OF_CONDUCT.md).

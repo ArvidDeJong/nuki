@@ -57,7 +57,7 @@ Resources are stateless factories — instantiate via the manager rather than ca
 
 When adding a strategy, bind it in `register()` and document the config key — do **not** instantiate strategies elsewhere.
 
-The provider also: loads views (`nuki::` namespace), auto-loads migrations from [database/migrations/](database/migrations/), publishes the `nuki-config` / `nuki-migrations` / `nuki-views` / `nuki-seeders` tags, registers the two console commands, conditionally loads webhook routes (`NukiConfig::webhookEnabled()`), conditionally loads UI routes + registers Livewire components (`NukiConfig::uiEnabled()`), and — when `NukiConfig::demoEnabled()` — calls [DemoFixtures::register()](src/Support/DemoFixtures.php) to install an `Http::fake()` covering every NUKI endpoint.
+The provider also: loads views (`nuki::` namespace), auto-loads migrations from [database/migrations/](database/migrations/), publishes the `nuki-config` / `nuki-migrations` / `nuki-views` / `nuki-lang` / `nuki-seeders` tags, registers the three console commands (`nuki:oauth-authorize`, `nuki:user-create`, `nuki:webhook-register`), conditionally loads webhook routes (`NukiConfig::webhookEnabled()`), conditionally loads UI routes + registers Livewire components (`NukiConfig::uiEnabled()`), and — when `NukiConfig::demoEnabled()` — calls [DemoFixtures::register()](src/Support/DemoFixtures.php) to install an `Http::fake()` covering every NUKI endpoint.
 
 ## NUKI API authentication
 
@@ -147,6 +147,7 @@ When adding a new NUKI endpoint, also add a corresponding branch in `DemoFixture
 - [NukiConfig](src/Support/NukiConfig.php) is the only place in the package that reads the config. Add an accessor there instead of calling `config('nuki.…')` anywhere else; a test in [tests/Feature/ConfigAccessorTest.php](tests/Feature/ConfigAccessorTest.php) walks `src/`, `resources/`, `routes/` and `database/` and fails the build on a direct read.
 - [docs/](docs/) is the GitHub Pages site, served from `main` and `/docs`. Every page needs front matter with a unique `description` and `nav_order`, facts live once in [docs/_config.yml](docs/_config.yml) and [docs/_data/faq.yml](docs/_data/faq.yml), and a link to a source file is an absolute GitHub URL, because a relative `../` path leaves the site. [tests/DocsSiteTest.php](tests/DocsSiteTest.php) checks all of that.
 - [README.md](README.md) and [CHANGELOG.md](CHANGELOG.md) are written in English. Update `CHANGELOG.md` for any behavioural change.
+- Translations live in `lang/{de,en,es,nl}` (group `nuki`, publish tag `nuki-lang`), not in `resources/lang/`; add every new key to all four.
 
 ## Caveats
 

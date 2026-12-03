@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- The Boost guideline and skill no longer refer to older package versions, and the skill names the `AuthenticateNukiUser` middleware that guards the UI routes instead of `auth:darvis-nuki`.
+
 ## [1.3.0] - 2026-09-21
 
 ### Security
